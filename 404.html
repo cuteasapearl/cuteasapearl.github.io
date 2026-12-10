@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Natasha Morini</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script>
+    // Old Squarespace links sometimes end in a slash (e.g. /st3/). Send them to the right page.
+    var p = location.pathname;
+    if (p.length > 1 && p.slice(-1) === '/') location.replace(p.slice(0, -1) + location.search + location.hash);
+    if (p === '/work' || p === '/work/') location.replace('/');
+  </script>
+</head>
+<body>
+  <div id="canvas">
+    <header id="header">
+      <a class="logo" href="/"><img src="/images/site/logo-name.webp" alt="Natasha Morini" width="584" height="567"></a>
+    </header>
+    <main id="content" class="text">
+      <h2>Page not found</h2>
+      <p><a href="/">Go to the home page</a></p>
+    </main>
+  </div>
+</body>
+</html>
