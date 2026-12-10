@@ -1,6 +1,6 @@
 # Natasha Morini website: how it works and how to update it
 
-Your website is now a plain folder of files, kept in the GitHub repository **cuteasapearl/cuteasapearl.github.io** (https://github.com/cuteasapearl/cuteasapearl.github.io). Until your domain is switched over, you can see it at https://cuteasapearl.github.io. There is no monthly fee, no builder, and nothing to log in to except GitHub. GitHub stores the files and shows them to the world for free (this is called "GitHub Pages"). Your domain stays at GoDaddy.
+Your website is now a plain folder of files, kept in the GitHub repository **cuteasapearl/cuteasapearl.github.io** (https://github.com/cuteasapearl/cuteasapearl.github.io) and live at https://www.natashamorini.com. There is no monthly fee, no builder, and nothing to log in to except GitHub. GitHub stores the files and shows them to the world for free (this is called "GitHub Pages"). Your domain stays at GoDaddy.
 
 ## What's in the folder
 
@@ -16,7 +16,7 @@ Your website is now a plain folder of files, kept in the GitHub repository **cut
 | `css/style.css` | Colors, fonts, and spacing for the whole site |
 | `js/site.js` | The phone menu, the image sliders, and the pop-up image viewer |
 | `fonts/` | The font files |
-| `CNAME` | (Appears after going live.) Tells GitHub your domain is www.natashamorini.com. Don't delete it. |
+| `CNAME` | Tells GitHub your domain is www.natashamorini.com. Don't delete it. |
 
 All the web addresses from your Squarespace site still work, so old links people have shared won't break.
 
@@ -83,23 +83,12 @@ If you have Adobe Creative Cloud, you can use the real Futura PT:
 3. In Adobe's web project settings, add `natashamorini.com` and `www.natashamorini.com` as domains.
 4. Ask Claude to add that line to every page, or paste it under the `<link rel="stylesheet" href="/css/style.css">` line in each page. The site already asks for Futura PT first, so it will switch over by itself.
 
-## Going live (one time only)
+## Going live (done December 9, 2026)
 
-These are the steps that move your domain from Squarespace to the new site. Do them in this order, and don't cancel Squarespace until the last step.
-
-1. **GitHub repository (done).** The files are in the **public** repository `cuteasapearl.github.io`. (GitHub only hosts free websites from public repositories. Anyone could see the files, but they're the same files anyone can already see by visiting your site.)
-2. **Tell GitHub your domain.** In the repository go to **Settings → Pages**. Under "Custom domain", type `www.natashamorini.com` and click Save.
-3. **Change the DNS at GoDaddy.** Sign in at godaddy.com, go to **My Products → natashamorini.com → DNS**.
-   - Delete the existing **A** records for `@` (these point to Squarespace).
-   - Add four **A** records, Name `@`, one for each of these values:
-     `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - Change the **CNAME** record for `www` so it points to `cuteasapearl.github.io`.
-   - Leave any **MX** or **TXT** records alone. Those run your email.
-   - Delete any other CNAME records that mention `squarespace` (for example `verify.squarespace.com`).
-4. **Wait.** DNS changes usually take under an hour, but can take up to 24 hours.
-5. **Turn on HTTPS.** Back in GitHub **Settings → Pages**, once the domain check shows a green tick, tick **Enforce HTTPS**.
-6. **Check the site** at https://www.natashamorini.com on your computer and phone.
-7. **Only then, cancel Squarespace.** In Squarespace go to **Settings → Billing** and cancel the website plan. Your domain is registered at GoDaddy, so cancelling Squarespace doesn't affect it.
+- The files are in the public GitHub repository `cuteasapearl.github.io`, with GitHub Pages on and the custom domain set to `www.natashamorini.com`. HTTPS (the padlock) is turned on.
+- At GoDaddy, the four `@` **A** records point to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`. The `www` **CNAME** points to `cuteasapearl.github.io`. Your email records (MX and `email`) were left alone.
+- To switch back to Squarespace, the old values were `198.185.159.144`, `198.185.159.145`, `198.49.23.144` and `198.49.23.145`, plus `ext-sq.squarespace.com` for `www`.
+- The one step left is yours: cancel the Squarespace website plan in **Settings → Billing**. Your domain is registered at GoDaddy, so cancelling doesn't affect it.
 
 ## Things that were left out on purpose
 
