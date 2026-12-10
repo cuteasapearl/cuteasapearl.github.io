@@ -1,6 +1,6 @@
 # Natasha Morini website: how it works and how to update it
 
-Your website is now a plain folder of files. There is no monthly fee, no builder, and nothing to log in to except GitHub. GitHub stores the files and shows them to the world for free (this is called "GitHub Pages"). Your domain stays at GoDaddy.
+Your website is now a plain folder of files, kept in the GitHub repository **cuteasapearl/cuteasapearl.github.io** (https://github.com/cuteasapearl/cuteasapearl.github.io). Until your domain is switched over, you can see it at https://cuteasapearl.github.io. There is no monthly fee, no builder, and nothing to log in to except GitHub. GitHub stores the files and shows them to the world for free (this is called "GitHub Pages"). Your domain stays at GoDaddy.
 
 ## What's in the folder
 
@@ -16,7 +16,7 @@ Your website is now a plain folder of files. There is no monthly fee, no builder
 | `css/style.css` | Colors, fonts, and spacing for the whole site |
 | `js/site.js` | The phone menu, the image sliders, and the pop-up image viewer |
 | `fonts/` | The font files |
-| `CNAME` | Tells GitHub your domain is www.natashamorini.com. Don't delete it. |
+| `CNAME` | (Appears after going live.) Tells GitHub your domain is www.natashamorini.com. Don't delete it. |
 
 All the web addresses from your Squarespace site still work, so old links people have shared won't break.
 
@@ -87,13 +87,13 @@ If you have Adobe Creative Cloud, you can use the real Futura PT:
 
 These are the steps that move your domain from Squarespace to the new site. Do them in this order, and don't cancel Squarespace until the last step.
 
-1. **GitHub repository.** The website files go in a **public** repository on GitHub. (GitHub only hosts free websites from public repositories. Anyone could see the files, but they're the same files anyone can already see by visiting your site.)
-2. **Turn on GitHub Pages.** In the repository go to **Settings → Pages**. Under "Build and deployment", choose **Deploy from a branch**, branch **main**, folder **/(root)**, and click Save. Under "Custom domain", type `www.natashamorini.com` and click Save.
+1. **GitHub repository (done).** The files are in the **public** repository `cuteasapearl.github.io`. (GitHub only hosts free websites from public repositories. Anyone could see the files, but they're the same files anyone can already see by visiting your site.)
+2. **Tell GitHub your domain.** In the repository go to **Settings → Pages**. Under "Custom domain", type `www.natashamorini.com` and click Save.
 3. **Change the DNS at GoDaddy.** Sign in at godaddy.com, go to **My Products → natashamorini.com → DNS**.
    - Delete the existing **A** records for `@` (these point to Squarespace).
    - Add four **A** records, Name `@`, one for each of these values:
      `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - Change the **CNAME** record for `www` so it points to `YOUR-GITHUB-USERNAME.github.io` (your username, without the repository name).
+   - Change the **CNAME** record for `www` so it points to `cuteasapearl.github.io`.
    - Leave any **MX** or **TXT** records alone. Those run your email.
    - Delete any other CNAME records that mention `squarespace` (for example `verify.squarespace.com`).
 4. **Wait.** DNS changes usually take under an hour, but can take up to 24 hours.
