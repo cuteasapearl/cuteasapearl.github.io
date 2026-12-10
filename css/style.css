@@ -72,36 +72,130 @@ a { color: var(--red); text-decoration: none; }
 .text a, figcaption a { border-bottom: 1px solid rgba(193, 32, 51, .2); }
 .text a:hover, figcaption a:hover { border-color: var(--yellow); }
 
-/* ---------- Page layout grid (12 columns, like Squarespace) ---------- */
+/* ---------- Page layout grid (12 columns, like Squarespace) ----------
+   A column's width is measured against the column it sits in:
+   span-3 inside span-9 is one third, span-3 at the top level is one quarter. */
 .layout > .row { margin: 0 calc(var(--gutter) * -1); }
 .row { display: flex; flex-wrap: wrap; }
 .col { min-width: 0; }
-.span-1 { width: 8.3333%; }  .span-2 { width: 16.6667%; } .span-3 { width: 25%; }
-.span-4 { width: 33.3333%; } .span-5 { width: 41.6667%; } .span-6 { width: 50%; }
-.span-7 { width: 58.3333%; } .span-8 { width: 66.6667%; } .span-9 { width: 75%; }
-.span-10 { width: 83.3333%; } .span-11 { width: 91.6667%; } .span-12 { width: 100%; }
+.layout > .row > .span-1 { width: 8.3333%; }
+.layout > .row > .span-2 { width: 16.6667%; }
+.layout > .row > .span-3 { width: 25.0000%; }
+.layout > .row > .span-4 { width: 33.3333%; }
+.layout > .row > .span-5 { width: 41.6667%; }
+.layout > .row > .span-6 { width: 50.0000%; }
+.layout > .row > .span-7 { width: 58.3333%; }
+.layout > .row > .span-8 { width: 66.6667%; }
+.layout > .row > .span-9 { width: 75.0000%; }
+.layout > .row > .span-10 { width: 83.3333%; }
+.layout > .row > .span-11 { width: 91.6667%; }
+.layout > .row > .span-12 { width: 100.0000%; }
+.span-1 > .row > .span-1 { width: 100.0000%; }
+.span-2 > .row > .span-1 { width: 50.0000%; }
+.span-2 > .row > .span-2 { width: 100.0000%; }
+.span-3 > .row > .span-1 { width: 33.3333%; }
+.span-3 > .row > .span-2 { width: 66.6667%; }
+.span-3 > .row > .span-3 { width: 100.0000%; }
+.span-4 > .row > .span-1 { width: 25.0000%; }
+.span-4 > .row > .span-2 { width: 50.0000%; }
+.span-4 > .row > .span-3 { width: 75.0000%; }
+.span-4 > .row > .span-4 { width: 100.0000%; }
+.span-5 > .row > .span-1 { width: 20.0000%; }
+.span-5 > .row > .span-2 { width: 40.0000%; }
+.span-5 > .row > .span-3 { width: 60.0000%; }
+.span-5 > .row > .span-4 { width: 80.0000%; }
+.span-5 > .row > .span-5 { width: 100.0000%; }
+.span-6 > .row > .span-1 { width: 16.6667%; }
+.span-6 > .row > .span-2 { width: 33.3333%; }
+.span-6 > .row > .span-3 { width: 50.0000%; }
+.span-6 > .row > .span-4 { width: 66.6667%; }
+.span-6 > .row > .span-5 { width: 83.3333%; }
+.span-6 > .row > .span-6 { width: 100.0000%; }
+.span-7 > .row > .span-1 { width: 14.2857%; }
+.span-7 > .row > .span-2 { width: 28.5714%; }
+.span-7 > .row > .span-3 { width: 42.8571%; }
+.span-7 > .row > .span-4 { width: 57.1429%; }
+.span-7 > .row > .span-5 { width: 71.4286%; }
+.span-7 > .row > .span-6 { width: 85.7143%; }
+.span-7 > .row > .span-7 { width: 100.0000%; }
+.span-8 > .row > .span-1 { width: 12.5000%; }
+.span-8 > .row > .span-2 { width: 25.0000%; }
+.span-8 > .row > .span-3 { width: 37.5000%; }
+.span-8 > .row > .span-4 { width: 50.0000%; }
+.span-8 > .row > .span-5 { width: 62.5000%; }
+.span-8 > .row > .span-6 { width: 75.0000%; }
+.span-8 > .row > .span-7 { width: 87.5000%; }
+.span-8 > .row > .span-8 { width: 100.0000%; }
+.span-9 > .row > .span-1 { width: 11.1111%; }
+.span-9 > .row > .span-2 { width: 22.2222%; }
+.span-9 > .row > .span-3 { width: 33.3333%; }
+.span-9 > .row > .span-4 { width: 44.4444%; }
+.span-9 > .row > .span-5 { width: 55.5556%; }
+.span-9 > .row > .span-6 { width: 66.6667%; }
+.span-9 > .row > .span-7 { width: 77.7778%; }
+.span-9 > .row > .span-8 { width: 88.8889%; }
+.span-9 > .row > .span-9 { width: 100.0000%; }
+.span-10 > .row > .span-1 { width: 10.0000%; }
+.span-10 > .row > .span-2 { width: 20.0000%; }
+.span-10 > .row > .span-3 { width: 30.0000%; }
+.span-10 > .row > .span-4 { width: 40.0000%; }
+.span-10 > .row > .span-5 { width: 50.0000%; }
+.span-10 > .row > .span-6 { width: 60.0000%; }
+.span-10 > .row > .span-7 { width: 70.0000%; }
+.span-10 > .row > .span-8 { width: 80.0000%; }
+.span-10 > .row > .span-9 { width: 90.0000%; }
+.span-10 > .row > .span-10 { width: 100.0000%; }
+.span-11 > .row > .span-1 { width: 9.0909%; }
+.span-11 > .row > .span-2 { width: 18.1818%; }
+.span-11 > .row > .span-3 { width: 27.2727%; }
+.span-11 > .row > .span-4 { width: 36.3636%; }
+.span-11 > .row > .span-5 { width: 45.4545%; }
+.span-11 > .row > .span-6 { width: 54.5455%; }
+.span-11 > .row > .span-7 { width: 63.6364%; }
+.span-11 > .row > .span-8 { width: 72.7273%; }
+.span-11 > .row > .span-9 { width: 81.8182%; }
+.span-11 > .row > .span-10 { width: 90.9091%; }
+.span-11 > .row > .span-11 { width: 100.0000%; }
+.span-12 > .row > .span-1 { width: 8.3333%; }
+.span-12 > .row > .span-2 { width: 16.6667%; }
+.span-12 > .row > .span-3 { width: 25.0000%; }
+.span-12 > .row > .span-4 { width: 33.3333%; }
+.span-12 > .row > .span-5 { width: 41.6667%; }
+.span-12 > .row > .span-6 { width: 50.0000%; }
+.span-12 > .row > .span-7 { width: 58.3333%; }
+.span-12 > .row > .span-8 { width: 66.6667%; }
+.span-12 > .row > .span-9 { width: 75.0000%; }
+.span-12 > .row > .span-10 { width: 83.3333%; }
+.span-12 > .row > .span-11 { width: 91.6667%; }
+.span-12 > .row > .span-12 { width: 100.0000%; }
 
+/* Block spacing (same rules Squarespace used) */
 .block { padding: var(--gutter); margin: 0; position: relative; }
-.col > .block:first-child { padding-top: 0; }
-.col > .block:last-child { padding-bottom: 0; }
-.col > .row + .block, .col > .block + .row { margin-top: 0; }
+.layout .row .block:first-child { padding-top: 0; }
+.layout .row .block:first-child:last-child { padding-bottom: 0; }
+.layout .row + .row .block:first-child { padding-top: var(--gutter); }
+.layout .row + .row .block:first-child:last-child { padding-bottom: var(--gutter); }
+.layout .row + .row:not(:last-child) .block:last-child { padding-bottom: var(--gutter); }
+.layout .block + .row .block:first-child { padding-top: var(--gutter); }
+.layout .block + .row .block:first-child:last-child { padding-bottom: var(--gutter); }
+.layout > .row:first-child > .col:first-child > .block:not(:first-child):last-child,
+.layout .block + .row .block:last-child { padding-bottom: var(--gutter); }
 
 /* Images */
 figure.block { margin: 0 auto; }
-figure.block img { width: 100%; }
-figure.block figcaption { padding-top: 10px; }
+figure.block img { width: 100%; margin: 0 auto; }
+figure.block img.crop { object-fit: cover; }  /* image cropped to the shape set in its style */
+figure.block figcaption { padding-top: 18px; }
+figure.block figcaption p { margin: 0 0 12px; line-height: 1.68em; }
 figure.block a { display: block; }
 img[data-zoom] { cursor: zoom-in; }
 
 /* Horizontal line */
-.rule hr { border: 0; height: 1px; background: var(--rule); margin: 0; }
+.rule hr { border: 0; height: 1px; background: var(--rule); margin: 12px 0; }
 
 /* Video (YouTube / Vimeo) */
-.video::before { content: ""; display: block; padding-bottom: var(--ratio, 56.25%); }
-.video iframe { position: absolute; top: 0; left: var(--gutter); width: calc(100% - var(--gutter) * 2); height: 100%; border: 0; }
-.col > .video:first-child iframe { top: 0; }
-.video { padding-top: 0; padding-bottom: 0; margin-bottom: var(--gutter); }
-.col > .video:last-child { margin-bottom: 0; }
+.video .frame { position: relative; padding-bottom: var(--ratio, 56.25%); }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* Image slider gallery */
 .slider { overflow: hidden; }
@@ -185,10 +279,10 @@ img[data-zoom] { cursor: zoom-in; }
   #nav a { padding: 0; font-size: 16px; line-height: 2.5em; color: rgba(0, 0, 0, .7); }
   #nav a.active { color: #000; }
 
-  .layout .col { width: 100%; }
+  .layout .col { width: 100% !important; }
   .spacer { display: none; }
-  .row .col:first-child > .block:first-child { padding-top: 17px; }
-  .row .col:last-child > .block:last-child { padding-bottom: 17px; }
+  .layout .row .block:first-child { padding-top: 17px !important; }
+  .layout .row .block:last-child { padding-bottom: 17px !important; }
   .thumbs { grid-template-columns: repeat(2, 1fr); gap: 3%; }
   .thumb-title { font-size: 16px; }
 }
